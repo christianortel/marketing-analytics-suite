@@ -14,32 +14,38 @@ A full-stack Business Intelligence dashboard designed to optimize multi-channel 
 *   **Visualization**: Plotly Express
 *   **Data Processing**: Pandas
 
-## 📦 Installation
+## 📦 Run locally
 
-1.  Clone the repo:
-    ```bash
-    git clone https://github.com/YOUR_USERNAME/marketing-analytics-suite.git
-    cd marketing-analytics-suite
-    ```
+These commands use Git and Python 3.12. If your system uses `python3`, substitute it for `python` when creating the virtual environment. Clone the project, then run the remaining commands from the repository root.
 
-2.  Install dependencies:
-    ```bash
-    pip install -r requirements.txt
-    ```
+```bash
+git clone https://github.com/christianortel/marketing-analytics-suite.git
+cd marketing-analytics-suite
+python -m venv venv
+```
 
-3.  Generate synthetic data:
-    ```bash
-    python data_gen.py
-    ```
+Activate the environment with `.\venv\Scripts\Activate.ps1` in Windows PowerShell or `source venv/bin/activate` on macOS and Linux.
 
-4.  Run the dashboard:
-    ```bash
-    streamlit run app.py
-    ```
+```bash
+python -m pip install -r requirements.txt
+python data_gen.py
+python -m streamlit run app.py
+```
 
-## 📊 Demo Scenarios
-*   **Scenario 1**: Identify that *TikTok Ads* has a low CPA but low volume.
-*   **Scenario 2**: Use the **Simulator** to shift $5k from Facebook to Google, predicting a $12k revenue increase.
+Open the local URL that Streamlit prints. The generator creates 630 sample rows for seven campaigns across 90 days. Running it again replaces `marketing_data_raw.csv` and the `marketing_performance` table in `marketing.db` with new random data.
+
+## 📊 Try the dashboard
+
+- In **SQL Inspector**, run this query to check the sample data. Expect 630 rows, 7 campaigns and 90 days.
+
+  ```sql
+  SELECT COUNT(*) AS total_rows,
+         COUNT(DISTINCT campaign_id) AS campaigns,
+         COUNT(DISTINCT date) AS days
+  FROM marketing_performance;
+  ```
+
+- In **Budget Allocator**, keep all channels selected. Raise Google Search from $15,000 to $20,000 and lower Facebook Ads from $10,000 to $5,000. The total stays at $30,000 with TikTok Ads at $5,000. Check the change in projected revenue against the baseline. The result depends on the generated data.
 
 ---
 *Built by Christian R Ortel for the Lead Data Analyst Application.*
