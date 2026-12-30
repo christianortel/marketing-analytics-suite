@@ -34,6 +34,16 @@ python -m streamlit run app.py
 
 Open the local URL that Streamlit prints. The generator creates 630 sample rows for seven campaigns across 90 days. Running it again replaces `marketing_data_raw.csv` and the `marketing_performance` table in `marketing.db` with new random data.
 
+## Test the sample data
+
+With the virtual environment active, run the regression tests from the repository root.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests run the generator twice in a temporary directory. They check that every campaign appears once per day, the CSV and SQLite records match, conversions stay within the click and impression counts, and rerunning the generator replaces stale data. Your dashboard files stay untouched.
+
 ## 📊 Try the dashboard
 
 - In **SQL Inspector**, run this query to check the sample data. Expect 630 rows, 7 campaigns and 90 days.
